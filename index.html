@@ -13,8 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Lalezar&family=Montserrat:wght@400..800&family=Cairo:wght@400..700&display=block">
-<link rel="preload" as="image" href="assets/drumstick.webp">
-<link rel="preload" as="image" href="assets/box-open.webp">
 <!-- Base JSON-LD for crawlers without JS; buildLD() rewrites it from MENU + BRANCHES (price range + 5 locations with geo). -->
 <script type="application/ld+json" id="ld">
 {
@@ -29,7 +27,7 @@
   "sameAs": ["https://www.instagram.com/prosto.restaurant/", "https://www.tiktok.com/@prosto.rusturant", "https://www.facebook.com/share/RH8AaVFA5J3hkEuY/"]
 }
 </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -561,6 +559,71 @@ body[data-sec="3"] #snd{opacity:0;pointer-events:none}
 </style>
 </head>
 <body data-sec="0">
+<!-- ============ LOADER (inline, no fonts or scripts needed) ============ -->
+<div id="pldr" role="status" aria-label="Loading Prosto">
+<style>
+#pldr{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse 70% 55% at 50% 48%,#2a160e 0%,#0f0b09 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,transform .45s ease}
+#pldr.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#pldr .lg{width:140px;height:auto;opacity:.95}
+#pldr .stage{position:relative;width:200px;height:150px}
+#pldr .drum{position:absolute;left:20px;top:10px;width:160px;height:112px;transform-origin:50% 100%;animation:ldDrop 1.1s cubic-bezier(.5,0,.5,1) infinite}
+#pldr .sh{position:absolute;left:55px;bottom:12px;width:90px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(3px);animation:ldSh 1.1s cubic-bezier(.5,0,.5,1) infinite}
+#pldr .cr{position:absolute;left:96px;bottom:20px;width:7px;height:7px;border-radius:2px;background:#e9a23b;opacity:0;animation:ldCr 1.1s ease-out infinite}
+#pldr .cr:nth-child(odd){background:#c86b1c;width:5px;height:5px}
+#pldr .cr.c1{--x:-70px;--y:-46px}#pldr .cr.c2{--x:-40px;--y:-70px}#pldr .cr.c3{--x:-12px;--y:-82px}#pldr .cr.c4{--x:20px;--y:-76px}
+#pldr .cr.c5{--x:50px;--y:-60px}#pldr .cr.c6{--x:74px;--y:-36px}#pldr .cr.c7{--x:-86px;--y:-14px}#pldr .cr.c8{--x:88px;--y:-12px}
+#pldr .cr.c9{background:#d71920;--x:-30px;--y:-40px}#pldr .cr.c10{background:#d71920;--x:36px;--y:-44px}
+#pldr .word{font:900 34px/1 Impact,'Arial Narrow Bold','Arial Black',sans-serif;letter-spacing:.06em;color:#f5b81c;animation:ldWord 1.1s ease-out infinite}
+#pldr .bar{width:170px;height:4px;border-radius:2px;background:rgba(255,244,230,.12);overflow:hidden}
+#pldr .bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#d71920,#f5b81c);border-radius:2px;transition:width .35s ease}
+#pldr .ar{font:600 14px/1.4 Tahoma,'Segoe UI',sans-serif;color:rgba(255,244,230,.7)}
+@keyframes ldDrop{0%{transform:translateY(-46px) rotate(-14deg)}42%{transform:translateY(0) rotate(-6deg) scale(1)}50%{transform:translateY(4px) rotate(-6deg) scale(1.1,.84)}62%{transform:translateY(-6px) rotate(-9deg) scale(.97,1.04)}100%{transform:translateY(-46px) rotate(-14deg)}}
+@keyframes ldSh{0%,100%{transform:scale(.6);opacity:.35}45%{transform:scale(1.05);opacity:.9}}
+@keyframes ldCr{0%,44%{opacity:0;transform:translate(0,0) rotate(0)}48%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 40px)) rotate(240deg)}}
+@keyframes ldWord{0%,40%{transform:scale(.85);opacity:.35}48%{transform:scale(1.18);opacity:1}62%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.35}}
+@media (prefers-reduced-motion:reduce){#pldr .drum,#pldr .sh,#pldr .cr,#pldr .word{animation:none}#pldr .cr{display:none}}
+</style>
+  <img class="lg" src="assets/logo.webp" alt="Prosto">
+  <div class="stage" aria-hidden="true">
+    <div class="sh"></div>
+    <svg class="drum" viewBox="0 0 160 112">
+      <defs>
+        <radialGradient id="ldM" cx="38%" cy="38%" r="70%"><stop offset="0" stop-color="#f6b24a"/><stop offset=".55" stop-color="#d9771f"/><stop offset="1" stop-color="#9c4510"/></radialGradient>
+      </defs>
+      <g transform="rotate(-18 80 56)">
+        <rect x="92" y="48" width="52" height="15" rx="7" fill="#f3e6cf"/>
+        <circle cx="146" cy="47" r="10" fill="#fbf1de"/><circle cx="148" cy="64" r="10" fill="#efe0c4"/>
+        <path d="M18 56c0-24 22-40 50-40 22 0 36 12 42 24 4 8 4 24 0 32-6 12-20 24-42 24-28 0-50-16-50-40z" fill="url(#pldrM)"/>
+        <g fill="#f8c060" opacity=".85">
+          <circle cx="34" cy="36" r="5"/><circle cx="50" cy="26" r="4"/><circle cx="68" cy="24" r="5"/><circle cx="86" cy="30" r="4"/>
+          <circle cx="26" cy="54" r="4"/><circle cx="44" cy="48" r="3"/><circle cx="62" cy="42" r="4"/><circle cx="80" cy="46" r="3"/>
+        </g>
+        <g fill="#8a3a0c" opacity=".55">
+          <circle cx="36" cy="72" r="4"/><circle cx="54" cy="82" r="5"/><circle cx="74" cy="84" r="4"/><circle cx="92" cy="74" r="4"/><circle cx="58" cy="62" r="3"/>
+        </g>
+      </g>
+    </svg>
+    <span class="cr c1"></span><span class="cr c2"></span><span class="cr c3"></span><span class="cr c4"></span><span class="cr c5"></span>
+    <span class="cr c6"></span><span class="cr c7"></span><span class="cr c8"></span><span class="cr c9"></span><span class="cr c10"></span>
+  </div>
+  <div class="word" aria-hidden="true">CRUNCH!</div>
+  <div class="bar"><i id="ldBar"></i></div>
+  <div class="ar" lang="ar" dir="rtl">القرمشة جاية…</div>
+<script>
+(function(){
+  var ld = document.getElementById('pldr'), bar = document.getElementById('ldBar'), p = 8, done = false;
+  var iv = setInterval(function(){ if (p < 88) { p += (90 - p) * 0.08; bar.style.width = p + '%'; } }, 120);
+  window.__ldDone = function(){
+    if (done) return; done = true; clearInterval(iv); bar.style.width = '100%';
+    var el = document.getElementById('pldr'); if (!el) return;
+    el.style.opacity = '0'; el.style.transform = 'scale(1.06)'; el.style.pointerEvents = 'none';
+    setTimeout(function(){ var e2 = document.getElementById('pldr'); if (e2) e2.remove(); }, 500);
+  };
+  setTimeout(window.__ldDone, 9000); // never get stuck on a slow network
+})();
+</script>
+</div>
+
 
 <div id="pages">
 
@@ -786,7 +849,7 @@ body[data-sec="3"] #snd{opacity:0;pointer-events:none}
    CONFIG — assets, menu (all prices live here)
    ========================================================= */
 const ASSETS = {
-  logo: 'https://prosto-jo.com/wp-content/uploads/2024/05/logo-prosto-01-1.png.webp',
+  logo: 'assets/logo.webp',
   crunch: 'assets/crunch.mp3',
   drum:      {src:'assets/drumstick.webp',     w:897,  h:619},
   box:       {src:'assets/box-open.webp',      w:915,  h:919},
@@ -805,6 +868,10 @@ const ASSETS = {
   sC:        {src:'assets/sauce-coleslaw.webp',w:791,  h:737},
   cola:      {src:'assets/cola.webp',          w:437,  h:825}
 };
+/* Phones get the lighter -m.webp copies (max 720px wide, same proportions). */
+const LITE = Math.min(screen.width || innerWidth, innerWidth) < 600 || (matchMedia('(pointer: coarse)').matches && innerWidth < 1100);
+if (LITE) Object.values(ASSETS).forEach(a => { if (a && typeof a.src === 'string' && /\.webp$/.test(a.src)) a.src = a.src.replace(/\.webp$/, '-m.webp'); });
+
 
 /* Official Prosto menu: ALL prices live here (JD).
    sandwich/meal = two prices; price = one price. spicy:true → "Regular / Spicy" toggle.
@@ -1598,7 +1665,7 @@ function layout() {
   MOB = VW <= 820 || VW / VH < 0.8;
   PHONE = MOB && VW < 600;
   DW = PHONE ? 780 : 1050;
-  DPR = Math.min(devicePixelRatio || 1, PHONE ? 1.5 : 2);
+  DPR = Math.min(devicePixelRatio || 1, PHONE ? 1.25 : 2);
   body.classList.toggle('mob', MOB);
   body.classList.toggle('phone', PHONE);
   clearMob();
@@ -1688,7 +1755,7 @@ function layoutMobile() {
     const lblH = lbl.offsetHeight;
     const lines = [$('#s2l1'), $('#s2l2')];
     const size = fitPair(lines, 178, DW - 100, .86, 0, k);
-    const g = Math.min(1, (DW + 180) / 1150) * .86; // real half images are longer than true halves
+    const g = Math.min(1, (DW + 180) / 1150) * .86 * (PHONE ? .84 : 1); // real half images are longer than true halves; phones get a margin so the halves stay on screen
     const sub = $('#s2sub');
     M(sub, {left: Lx + 40 + 'px', width: DW - 80 + 'px'});
     const subH = sub.offsetHeight;
@@ -1718,7 +1785,7 @@ function layoutMobile() {
     const gaps = [0, 14, 4, 22, 28, 30];
     const hs = els.map(e => e.offsetHeight);
     const copyH = hs.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
-    const g = Math.min(1.05, (DW + 160) / 980);
+    const g = Math.min(1.05, (DW + 160) / 980) * (PHONE ? .88 : 1); // phones: keep the cola and board inside the screen
     const foodTop = 235, boardBottom = S3.boardTop + S3.boardH;
     const tagSize = fitPair([$('#s3t1')], 92, DW - 50, 0, 0, k);
     const blockH = copyH + 50 + (boardBottom - foodTop) * g + 20 + tagSize + 40;
@@ -1886,7 +1953,7 @@ function seedAmbient() {
   if (RM) return;
   const fx = FX[0];
   fx.p = fx.p.filter(p => !p.amb);
-  const n = PHONE ? 34 : 58;
+  const n = PHONE ? 22 : 58;
   for (let i = 0; i < n; i++) { const p = {}; respawnAmb(p, fx, true); fx.p.push(p); }
 }
 /* reduced motion: static crumbs drawn once */
@@ -2179,7 +2246,7 @@ function enterS5() {
 /* =========================================================
    SECTION STEPPING
    ========================================================= */
-let lastStep = -1e9, queued = null, qTimer = 0;
+let lastStep = -1e9, queued = null, qTimer = 0, prevIdx = 0;
 function go(i) {
   i = clamp(i, 0, NSEC - 1);
   const t = performance.now();
@@ -2190,6 +2257,7 @@ function go(i) {
   }
   if (i === idx) return;
   lastStep = t;
+  prevIdx = idx;
   idx = i;
   body.dataset.sec = i;
   if (!stepped) { stepped = true; body.classList.add('stepped'); }
@@ -2311,9 +2379,8 @@ let last = performance.now();
 function tick(nowMs) {
   const dt = Math.min((nowMs - last) / 1000, 1 / 30); last = nowMs;
   const now = nowMs / 1000;
-  const m = new DOMMatrixReadOnly(getComputedStyle(pages).transform);
-  const ty = m.m42;
-  const vis = [0, 1, 2].map(i => { const top = i * VH + ty; return top < VH && top + VH > 0; });
+  const moving = nowMs - lastStep < 950, lo = Math.min(idx, prevIdx), hi = Math.max(idx, prevIdx);
+  const vis = [0, 1, 2].map(i => i === idx || (moving && i >= lo && i <= hi));
   if (!RM) {
     /* S1 idle: bob + shadow + parallax */
     if (vis[0]) {
@@ -2375,8 +2442,9 @@ async function boot() {
   build();
   layout();
   await Promise.race([document.fonts.ready, wait(2500)]);
-  const imgs = $$('img').filter(i => i.src.includes('/assets/'));
-  await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), wait(4000)]);
+  const imgs = $$('#s1 img').filter(i => i.src.includes('/assets/'));
+  await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), wait(3500)]);
+  if (window.__ldDone) window.__ldDone();
   layout();
   booted = true;
   seedAmbient();
@@ -2394,7 +2462,7 @@ async function boot() {
   }
   secs.forEach((s, j) => s.setAttribute('aria-hidden', j !== 0));
   requestAnimationFrame(tick);
-  setTimeout(loadLeaflet, 2500); // map script loads in the background; S5 entry also triggers it
+  setTimeout(loadLeaflet, LITE ? 7000 : 2500); // map script loads in the background; S5 entry also triggers it
 }
 let rT = 0;
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 60); });
