@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#0d0a09}
 body{font-family:Montserrat,system-ui,sans-serif;color:#fff4e6;-webkit-font-smoothing:antialiased;touch-action:none;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
@@ -1755,11 +1756,13 @@ function layoutMobile() {
     const lblH = lbl.offsetHeight;
     const lines = [$('#s2l1'), $('#s2l2')];
     const size = fitPair(lines, 178, DW - 100, .86, 0, k);
-    const g = Math.min(1, (DW + 180) / 1150) * .86 * (PHONE ? .84 : 1); // real half images are longer than true halves; phones get a margin so the halves stay on screen
+    let g = Math.min(1, (DW + 180) / 1150) * .86 * (PHONE ? .84 : 1); // real half images are longer than true halves; phones get a margin so the halves stay on screen
     const sub = $('#s2sub');
     M(sub, {left: Lx + 40 + 'px', width: DW - 80 + 'px'});
     const subH = sub.offsetHeight;
-    const blockH = lblH + 20 + 1.7 * size + 120 + 250 * g + 200 + subH;
+    const fixedH = lblH + 20 + 1.7 * size + 120 + 200 + subH;
+    g = Math.min(g, Math.max(.4, (Hd - bar - 80 - 140 - fixedH) / 315)); // short phone screens: shrink the roll instead of pushing text under the bar
+    const blockH = fixedH + 315 * g;
     const top0 = Math.max(140, (Hd - bar - 60 - blockH) / 2 + 20);
     M(lbl, {top: top0 + 'px'});
     const hTop = top0 + lblH + 20;
@@ -1770,7 +1773,7 @@ function layoutMobile() {
     grpXform($('#rollGrp'), g, S2.tx, S2.ty);
     const fl = map(S2, 330, 705);
     M($('#s2floor'), {left: fl.x + 'px', top: fl.y + 'px', width: 780 * g + 'px', height: 60 * g + 'px'});
-    const tagTop = cy + 250 * g;
+    const tagTop = cy + 315 * g;
     M($('#tagWrap'), {left: 720 - 115 + 'px', top: tagTop + 'px'});
     M(sub, {top: tagTop + 200 + 'px'});
     M($('#s2dots'), {left: 720 - 60 + 'px', top: Hd - bar - 50 + 'px'});
@@ -1785,9 +1788,10 @@ function layoutMobile() {
     const gaps = [0, 14, 4, 22, 28, 30];
     const hs = els.map(e => e.offsetHeight);
     const copyH = hs.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
-    const g = Math.min(1.05, (DW + 160) / 980) * (PHONE ? .88 : 1); // phones: keep the cola and board inside the screen
+    let g = Math.min(1.05, (DW + 160) / 980) * (PHONE ? .88 : 1); // phones: keep the cola and board inside the screen
     const foodTop = 235, boardBottom = S3.boardTop + S3.boardH;
     const tagSize = fitPair([$('#s3t1')], 92, DW - 50, 0, 0, k);
+    g = Math.min(g, Math.max(.45, (Hd - bar - 110 - 150 - copyH - 50 - 20 - tagSize) / (boardBottom - foodTop))); // short phone screens
     const blockH = copyH + 50 + (boardBottom - foodTop) * g + 20 + tagSize + 40;
     const top0 = Math.max(150, (Hd - bar - blockH) / 2 + 10);
     let y = top0;
