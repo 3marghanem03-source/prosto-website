@@ -1785,10 +1785,16 @@ function layoutMobile() {
     const els = ids.map(s => $(s));
     M(els[0], {width: DW - 80 + 'px'});
     M(els[3], {width: DW - 80 + 'px'});
+    // phones: shrink the titles to the screen width (the Arabic font on some phones is wider)
+    [[els[1], 92], [els[2], 52], [els[4], 0]].forEach(([e, base]) => {
+      if (base) M(e, {fontSize: base + 'px'}); else M(e, {fontSize: ''});
+      const w = inkW(e, k), room = DW - 90;
+      if (w > room) M(e, {fontSize: parseFloat(getComputedStyle(e).fontSize) * room / w + 'px'});
+    });
     const gaps = [0, 14, 4, 22, 28, 30];
     const hs = els.map(e => e.offsetHeight);
     const copyH = hs.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
-    let g = Math.min(1.05, (DW + 160) / 980) * (PHONE ? .88 : 1); // phones: keep the cola and board inside the screen
+    let g = Math.min(1.05, (DW + 160) / 980) * (PHONE ? .74 : 1); // phones: smaller plate so the whole board, cola and text fit
     const foodTop = 235, boardBottom = S3.boardTop + S3.boardH;
     const tagSize = fitPair([$('#s3t1')], 92, DW - 50, 0, 0, k);
     g = Math.min(g, Math.max(.45, (Hd - bar - 110 - 150 - copyH - 50 - 20 - tagSize) / (boardBottom - foodTop))); // short phone screens
@@ -2470,6 +2476,7 @@ async function boot() {
 }
 let rT = 0;
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 60); });
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => { clearTimeout(rT); rT = setTimeout(layout, 60); });
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 boot();
 </script>
