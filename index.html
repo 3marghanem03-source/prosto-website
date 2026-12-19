@@ -2218,16 +2218,18 @@ addEventListener('wheel', e => {
   }
   e.preventDefault();
   if (Math.abs(d) < 1) return;
+  // One gesture = one section. Laptop touchpads send a long inertial tail of wheel events,
+  // so a gesture only ends after 250 ms of silence, and nothing is queued while the page moves.
   const a = Math.abs(d);
-  if (t - wLast > 180) { wHist = []; armed = true; }
+  if (t - wLast > 250) { wHist = []; armed = true; }
   wLast = t;
-  if (wHist.length && a < wHist[wHist.length - 1] * .97) armed = true;
   const prev = wHist.slice(-4), avg = prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : 0;
-  let fire = false;
-  if (armed && (!prev.length || a > avg * 1.35 + 2)) { fire = true; armed = false; }
-  else if (wHist.length >= 2 && a >= avg * .98 && a >= 8 && t - lastStep >= 1100) fire = true;
   wHist.push(a); if (wHist.length > 8) wHist.shift();
-  if (fire) goRel(Math.sign(d));
+  const free = t - lastStep >= 1150 && queued == null;
+  let fire = false;
+  if (armed) { fire = free; armed = false; }                                       // first push of a new gesture (ignored while moving)
+  else if (!armed && free && prev.length >= 3 && a > avg * 2 + 12) fire = true;     // a clear new flick inside the tail
+  if (fire) { armed = false; go(idx + Math.sign(d)); }
 }, {passive: false});
 
 /* keys: in S4 the arrows / PageUp / PageDown / Space scroll the list first */
