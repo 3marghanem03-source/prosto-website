@@ -925,17 +925,17 @@ const fmt = n => n.toFixed(2);
    wider than PROMPT's 300 because each half image shows ~83% of the sub's
    length; 400 keeps their thickness close to the whole sub. */
 const PLATE = [
-  // back to front: cola and fries at the back right, the Zinger resting on the board, chicken pieces, then sauces at the very front
-  {k:'cola',   x:1290, y:372, r:0,   w:112, kind:'cola'},
-  {k:'fries',  x:1215, y:425, r:6,   w:178},
-  {k:'zL',     x:745,  y:505, r:-7,  w:380, half:1},
-  {k:'zR',     x:1065, y:492, r:5,   w:380, half:1},
-  {k:'zWhole', x:905,  y:498, r:-2,  w:540},
-  {k:'p1',     x:615,  y:590, r:-14, w:200},
-  {k:'p2',     x:1205, y:600, r:18,  w:180},
-  {k:'sG',     x:820,  y:640, r:0,   w:108, kind:'sauce'},
-  {k:'sP',     x:930,  y:655, r:0,   w:108, kind:'sauce'},
-  {k:'sC',     x:1040, y:640, r:0,   w:108, kind:'sauce'}
+  // back to front (original sizes): cola + fries at the back, the Zinger on the board, then the thigh and wing in the front corners, sauces in front
+  {k:'cola',   x:1290, y:372, r:0,   w:120, kind:'cola'},
+  {k:'fries',  x:1215, y:425, r:6,   w:190},
+  {k:'zL',     x:745,  y:505, r:-7,  w:400, half:1},
+  {k:'zR',     x:1065, y:492, r:5,   w:400, half:1},
+  {k:'zWhole', x:905,  y:498, r:-2,  w:560},
+  {k:'p1',     x:655,  y:615, r:-12, w:210},
+  {k:'p2',     x:1175, y:612, r:16,  w:190},
+  {k:'sG',     x:805,  y:645, r:0,   w:110, kind:'sauce'},
+  {k:'sP',     x:915,  y:660, r:0,   w:110, kind:'sauce'},
+  {k:'sC',     x:1025, y:645, r:0,   w:110, kind:'sauce'}
 ];
 /* Roll split mode: 'img' uses roll-left/right.webp, 'clip' splits roll-whole with a jagged clip-path. */
 const ROLL_SPLIT = 'img';
@@ -2386,7 +2386,9 @@ async function boot() {
     requestAnimationFrame(() => { body.classList.add('ready'); enterS1Load(); });
     setTimeout(() => { body.classList.add('ready'); $('#s1l1').classList.add('on'); $('#s1l2').classList.add('on'); FX[0].ambA = 1; }, 3500);
     // pre-set S2/S3 start poses so a first glimpse never shows the final layout
-    s2Reset(); s3Reset();
+    // (skip the section the visitor already jumped to while assets were still loading, or its text stays hidden)
+    if (idx !== 1) s2Reset();
+    if (idx !== 2) s3Reset();
   }
   secs.forEach((s, j) => s.setAttribute('aria-hidden', j !== 0));
   requestAnimationFrame(tick);
